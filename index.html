@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>BMI</title>
+    <style>
+  header{
+     background-color: #0a82e3;
+    color: white;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1em;
+  }
+    .mission {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .mission h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #003399;
+    }
+    .mission p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 80vh; /* adjust as needed */
+      background: url('bmi_2.jpg') center center / cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 70px; /* to push below fixed header */
+    }
+    .hero .overlay {
+      background-color: rgba(29, 71, 149, 0.85); /* blue overlay */
+      color: white;
+      padding: 40px 60px;
+      text-align: center;
+      max-width: 600px;
+      border-radius: 8px;
+    }
+    .hero .overlay h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero .overlay p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    .hero .overlay .btn {
+      display: inline-block;
+      background-color: white;
+      color: #003399;
+      padding: 12px 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .hero .overlay .btn:hover {
+      background-color: #f0f0f0;
+    }
+    /* General reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e6ecf1;
+    margin: 0;
+    padding: 0;
+}
+
+
+.container {
+    background-color: → #29c7bf;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    margin: 40px auto; /* center it */
+}
+
+
+h1 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+button {
+    padding: 12px;
+    background-color: #050805;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #f1f6f1;
+    color: #050805;
+}
+
+.logo-container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+
+
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.popup button {
+    background-color: rgb(255,204,1);
+}
+
+#result{
+color: #45a2ed;
+}
+
+footer{  
+    background-color: #0b1116;
+    color: white;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1em;
+}
+.nav1{
+    text-align: left;
+    justify-items: left;
+}
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav1">Healthy Life&nbsp;&nbsp;|&nbsp;&nbsp;About Us &nbsp;&nbsp;|&nbsp; &nbsp;Contact Us</div>
+       
+       
+    </header>
+    <main>
+        <!-- Mission Statement -->
+  <section class="mission">
+    <h2>Our Mission Statement</h2>
+    <p>
+     Body Mass Index (BMI) is a quick way to know if your weight is healthy by comparing your weight to your height (kg/m²). Checking your BMI is important because it helps you identify if you are underweight, at a healthy weight, overweight, or obese. This matters since being outside the healthy range can increase the risk of serious conditions like diabetes, heart disease, and high blood pressure. Knowing your BMI also motivates you to make better lifestyle choices, such as eating nutritious foods, exercising regularly, and getting enough rest. Although BMI is only a guide,
+      it is a useful first step in taking charge of your health.s enable us to meet the needs of each of your students.
+    </p>
+  </section>
+      <section class="hero">
+    <div class="overlay">
+      <h1>Healthy Life Style</h1>
+      <p>Nutrition. Exercise. Rest.</p>
+      <a href="#" class="btn">CALCULATE YOUR BMI HERE </a>
+    </div>
+  </section>
+  
+          <div class="container">
+        <h1>Calculate Your BMI</h1>
+        <br>
+        <form id="personalInfoForm">
+            <label for="name">Age</label>
+            <input type="number" id="age" name="name" placeholder="Enter your age" required>
+            
+            
+            <label for="item">Height:</label>
+            <input type="number" id="height" name="height" placeholder="Enter your height in cm" required>
+
+            <label for="weight">Weight:</label>
+            <input type="number" id="weight" name="weight"placeholder="Enter your weight in kg" required >
+
+            <div class="logo-container">
+                
+            <label for="gender">Sex:</label>
+                
+                <select  id="gender" name="gender">
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Prefer not to Say</option>
+                </select>
+            </div>
+            <button  type="button" onclick="calculateBMI()">Calculate BMI</button><br>
+          <p id="result"></p>
+   
+    </main>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>Copyright © Healthy Life- All Rights Reserved.</p>
+  </footer>
+  <script>
+function calculateBMI(event){
+
+ const height = parseFloat(document.getElementById("height").value);
+    const weight = parseFloat(document.getElementById("weight").value);
+
+    if(!weight || !height || height <= 0){
+        document.getElementById("result").innerText ="Please enter valid weight and height";
+        return;
+    }
+
+    const heightInMeters = height / 100;
+    const bmi = weight / (heightInMeters * heightInMeters);
+
+    let category = "";
+    if (bmi < 18.5){
+        category ="Underweight";
+    }else if (bmi >= 18.5 && bmi < 24.9){
+        category = "Normal Weight";
+    }else if(bmi >= 25 && bmi < 29.9){
+        category ="Overweight";
+    }else{
+        category = "Obese";
+    }
+
+    document.getElementById("result").innerText =
+        `Your BMI is ${bmi.toFixed(1)} (${category}).`;
+         
+}
+</script>
+</body>
+</html>
